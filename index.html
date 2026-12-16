@@ -1,0 +1,2025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#0F47AF" />
+  <title>JUNUBIN CONNECT — South Sudan Hub</title>
+  <style>
+    /* =========================================================
+       SOUTH SUDAN INSPIRED DESIGN TOKENS (Edit colors here!)
+       ========================================================= */
+    :root {
+      --ss-black: #111827;
+      --ss-red: #D91E2A;
+      --ss-green: #078930;
+      --ss-blue: #0F47AF;
+      --ss-gold: #F5B800;
+      --ss-white: #FFFFFF;
+
+      --bg-page: #F4F7FB;
+      --bg-card: #FFFFFF;
+      --text-main: #111827;
+      --text-muted: #4B5563;
+      --border-color: #E5E7EB;
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --shadow-sm: 0 2px 8px rgba(17, 24, 39, 0.06);
+      --shadow-md: 0 8px 24px rgba(17, 24, 39, 0.09);
+      --transition: 0.2s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      padding-bottom: 76px; /* Space for mobile bottom navigation */
+    }
+
+    /* South Sudan Flag Accent Stripe at Very Top */
+    .flag-ribbon {
+      height: 5px;
+      width: 100%;
+      background: linear-gradient(
+        90deg,
+        var(--ss-black) 0% 20%,
+        var(--ss-red) 20% 40%,
+        var(--ss-green) 40% 60%,
+        var(--ss-blue) 60% 80%,
+        var(--ss-gold) 80% 100%
+      );
+      position: sticky;
+      top: 0;
+      z-index: 1001;
+    }
+
+    /* ================= HEADER & NAVIGATION ================= */
+    header {
+      background: var(--ss-white);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 5px;
+      z-index: 1000;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ss-black);
+      cursor: pointer;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--ss-blue), var(--ss-green));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ss-gold);
+      font-weight: 900;
+      font-size: 1.2rem;
+      box-shadow: 0 3px 10px rgba(15, 71, 175, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      line-height: 1.1;
+    }
+
+    .brand-text span {
+      font-size: 0.72rem;
+      color: var(--ss-green);
+      font-weight: 600;
+      display: block;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-btn:hover {
+      background: #EEF2FF;
+      color: var(--ss-blue);
+    }
+
+    .nav-btn.active {
+      background: var(--ss-blue);
+      color: var(--ss-white);
+    }
+
+    .mobile-menu-btn {
+      background: #F3F4F6;
+      border: 1px solid var(--border-color);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--ss-black);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      display: none;
+      background: var(--ss-white);
+      border-top: 1px solid var(--border-color);
+      padding: 12px 16px;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer .nav-btn {
+      width: 100%;
+      justify-content: flex-start;
+      padding: 12px;
+      font-size: 1rem;
+    }
+
+    /* Bottom App Bar for Android / Phones */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--ss-white);
+      border-top: 1px solid var(--border-color);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 1000;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .bottom-nav-btn {
+      background: none;
+      border: none;
+      padding: 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .bottom-nav-btn .icon {
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+
+    .bottom-nav-btn.active {
+      color: var(--ss-blue);
+    }
+
+    /* ================= LAYOUT & CONTAINERS ================= */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    .page-section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= BUTTONS & CONTROLS ================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      border: none;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--ss-blue);
+      color: var(--ss-white);
+    }
+
+    .btn-primary:hover {
+      background: #0B3688;
+    }
+
+    .btn-green {
+      background: var(--ss-green);
+      color: var(--ss-white);
+    }
+
+    .btn-green:hover {
+      background: #056E26;
+    }
+
+    .btn-gold {
+      background: var(--ss-gold);
+      color: var(--ss-black);
+    }
+
+    .btn-outline {
+      background: var(--ss-white);
+      color: var(--ss-black);
+      border: 1.5px solid var(--border-color);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--ss-blue);
+      color: var(--ss-blue);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.85rem;
+    }
+
+    /* ================= HERO SECTION ================= */
+    .hero {
+      background: linear-gradient(135deg, var(--ss-black) 0%, #162447 45%, var(--ss-blue) 100%);
+      color: var(--ss-white);
+      border-radius: var(--radius-lg);
+      padding: 32px 24px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 26px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero::after {
+      content: "★";
+      position: absolute;
+      right: -15px;
+      bottom: -35px;
+      font-size: 12rem;
+      color: rgba(245, 184, 0, 0.12);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(245, 184, 0, 0.2);
+      color: var(--ss-gold);
+      border: 1px solid rgba(245, 184, 0, 0.45);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero h2 {
+      font-size: 1.8rem;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      max-width: 700px;
+    }
+
+    .hero p {
+      color: #E5E7EB;
+      max-width: 640px;
+      margin-bottom: 20px;
+      font-size: 1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Quick Action Tiles on Home */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .quick-tile {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quick-tile:hover {
+      transform: translateY(-3px);
+      border-color: var(--ss-blue);
+      box-shadow: var(--shadow-md);
+    }
+
+    .quick-tile .tile-icon {
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .quick-tile strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--ss-black);
+    }
+
+    .quick-tile small {
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+
+    /* ================= SECTION HEADERS & TOOLBARS ================= */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-header h2 {
+      font-size: 1.5rem;
+      color: var(--ss-black);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .filter-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: var(--ss-white);
+      color: var(--text-main);
+    }
+
+    .input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--ss-blue);
+      box-shadow: 0 0 0 3px rgba(15, 71, 175, 0.12);
+    }
+
+    /* ================= CARDS & GRIDS ================= */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .badge-blue { background: #E0EAFF; color: var(--ss-blue); }
+    .badge-green { background: #DCFCE7; color: var(--ss-green); }
+    .badge-red { background: #FEE2E2; color: var(--ss-red); }
+    .badge-gold { background: #FEF3C7; color: #92400E; }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--ss-black);
+      margin-top: 6px;
+    }
+
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .card-desc {
+      font-size: 0.92rem;
+      color: #374151;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #F3F4F6;
+    }
+
+    .price-tag {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--ss-green);
+    }
+
+    .product-img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      background: #F3F4F6;
+    }
+
+    .product-placeholder {
+      width: 100%;
+      height: 150px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, #EFF6FF, #ECFDF5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+
+    /* ================= COMMUNITY POSTS ================= */
+    .community-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .post-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--ss-blue);
+      color: var(--ss-white);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .post-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .comments-box {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .comment-item {
+      background: #F9FAFB;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+    }
+
+    .comment-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    /* ================= ABOUT & CONTACT ================= */
+    .info-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    /* ================= MODAL ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 2000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--ss-white);
+      border-radius: var(--radius-md);
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .close-btn {
+      background: #F3F4F6;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--ss-black);
+    }
+
+    /* ================= TOAST NOTIFICATION ================= */
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ss-black);
+      color: var(--ss-white);
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s ease;
+      z-index: 3000;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      background: var(--ss-black);
+      color: #D1D5DB;
+      padding: 28px 16px;
+      margin-top: 40px;
+      border-radius: var(--radius-md);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: center;
+    }
+
+    /* ================= RESPONSIVE DESKTOP RULES ================= */
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: 20px;
+      }
+      .desktop-nav {
+        display: flex;
+      }
+      .mobile-menu-btn,
+      .mobile-drawer,
+      .bottom-nav {
+        display: none !important;
+      }
+      .filter-bar {
+        grid-template-columns: 2fr 1fr 1fr;
+      }
+      .two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+      .hero {
+        padding: 44px 36px;
+      }
+      .hero h2 {
+        font-size: 2.3rem;
+      }
+      .toast {
+        bottom: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- South Sudan Flag Accent Stripe -->
+  <div class="flag-ribbon"></div>
+
+  <!-- Top Header -->
+  <header>
+    <div class="nav-container">
+      <div class="brand" onclick="navigateTo('home')">
+        <div class="brand-logo">JC</div>
+        <div class="brand-text">
+          <h1>JUNUBIN CONNECT</h1>
+          <span>South Sudan Digital Hub 🇸🇸</span>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <button class="nav-btn active" data-page="home" onclick="navigateTo('home')">🏠 Home</button>
+        <button class="nav-btn" data-page="jobs" onclick="navigateTo('jobs')">💼 Jobs</button>
+        <button class="nav-btn" data-page="marketplace" onclick="navigateTo('marketplace')">🛍️ Market</button>
+        <button class="nav-btn" data-page="news" onclick="navigateTo('news')">📰 News</button>
+        <button class="nav-btn" data-page="directory" onclick="navigateTo('directory')">🏢 Businesses</button>
+        <button class="nav-btn" data-page="community" onclick="navigateTo('community')">💬 Community</button>
+        <button class="nav-btn" data-page="about" onclick="navigateTo('about')">ℹ️ About</button>
+        <button class="nav-btn" data-page="contact" onclick="navigateTo('contact')">📞 Contact</button>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button class="mobile-menu-btn" onclick="toggleMobileDrawer()">☰ More</button>
+    </div>
+
+    <!-- Mobile Dropdown Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <button class="nav-btn" data-page="news" onclick="navigateTo('news')">📰 South Sudan News</button>
+      <button class="nav-btn" data-page="directory" onclick="navigateTo('directory')">🏢 Business Directory</button>
+      <button class="nav-btn" data-page="about" onclick="navigateTo('about')">ℹ️ About Us</button>
+      <button class="nav-btn" data-page="contact" onclick="navigateTo('contact')">📞 Contact Us</button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ==================== 1. HOME PAGE ==================== -->
+    <section id="page-home" class="page-section active">
+      <div class="hero">
+        <span class="hero-badge">🇸🇸 Built for South Sudan • Free &amp; Easy to Use</span>
+        <h2>Connect, Trade, Work &amp; Grow Across South Sudan</h2>
+        <p>
+          Welcome to <strong>JUNUBIN CONNECT</strong> — your everyday hub for jobs in Juba, Wau, Malakal &amp; beyond, local marketplace deals, trusted businesses, national updates, and community discussions.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-gold" onclick="navigateTo('jobs')">💼 Browse Jobs</button>
+          <button class="btn btn-green" onclick="navigateTo('marketplace')">🛍️ Buy &amp; Sell</button>
+          <button class="btn btn-outline" onclick="navigateTo('community')">💬 Join Community</button>
+        </div>
+      </div>
+
+      <!-- Beginner-Friendly Big Quick Buttons -->
+      <div class="quick-grid">
+        <div class="quick-tile" onclick="navigateTo('jobs')">
+          <span class="tile-icon">💼</span>
+          <strong>Find Jobs</strong>
+          <small id="stat-jobs">0 active listings</small>
+        </div>
+        <div class="quick-tile" onclick="navigateTo('marketplace')">
+          <span class="tile-icon">🛍️</span>
+          <strong>Marketplace</strong>
+          <small id="stat-market">0 items for sale</small>
+        </div>
+        <div class="quick-tile" onclick="navigateTo('news')">
+          <span class="tile-icon">📰</span>
+          <strong>Local News</strong>
+          <small>South Sudan updates</small>
+        </div>
+        <div class="quick-tile" onclick="navigateTo('directory')">
+          <span class="tile-icon">🏢</span>
+          <strong>Businesses</strong>
+          <small id="stat-biz">0 local shops</small>
+        </div>
+        <div class="quick-tile" onclick="navigateTo('community')">
+          <span class="tile-icon">💬</span>
+          <strong>Community</strong>
+          <small id="stat-posts">0 discussions</small>
+        </div>
+      </div>
+
+      <!-- Featured Highlights -->
+      <div class="section-header">
+        <h2>🔥 Latest Opportunities &amp; Highlights</h2>
+        <button class="btn btn-outline btn-sm" onclick="navigateTo('jobs')">View All Jobs →</button>
+      </div>
+      <div class="cards-grid" id="homeFeaturedJobs"></div>
+
+      <div class="section-header">
+        <h2>🛒 Fresh in Marketplace</h2>
+        <button class="btn btn-outline btn-sm" onclick="navigateTo('marketplace')">Go to Market →</button>
+      </div>
+      <div class="cards-grid" id="homeFeaturedMarket"></div>
+    </section>
+
+    <!-- ==================== 2. JOBS SECTION ==================== -->
+    <section id="page-jobs" class="page-section">
+      <div class="section-header">
+        <div>
+          <h2>💼 Jobs in South Sudan</h2>
+          <p class="section-sub">Find NGO, tech, driving, business &amp; skilled opportunities — or post a vacancy for free.</p>
+        </div>
+        <button class="btn btn-green" onclick="openModal('jobModal')">+ Post a Job</button>
+      </div>
+
+      <div class="filter-bar">
+        <input type="text" id="jobSearch" class="input" placeholder="Search job title, organization, or skill..." oninput="renderJobs()" />
+        <select id="jobCityFilter" onchange="renderJobs()">
+          <option value="All">All Locations</option>
+          <option value="Juba">Juba</option>
+          <option value="Wau">Wau</option>
+          <option value="Malakal">Malakal</option>
+          <option value="Bor">Bor</option>
+          <option value="Yei">Yei</option>
+          <option value="Torit">Torit</option>
+          <option value="Rumbek">Rumbek</option>
+          <option value="Aweil">Aweil</option>
+        </select>
+        <select id="jobCategoryFilter" onchange="renderJobs()">
+          <option value="All">All Categories</option>
+          <option value="NGO & Relief">NGO &amp; Relief</option>
+          <option value="Tech & IT">Tech &amp; IT</option>
+          <option value="Health">Health</option>
+          <option value="Trade & Logistics">Trade &amp; Logistics</option>
+          <option value="Education">Education</option>
+          <option value="Hospitality">Hospitality</option>
+        </select>
+      </div>
+
+      <div class="cards-grid" id="jobsList"></div>
+    </section>
+
+    <!-- ==================== 3. MARKETPLACE ==================== -->
+    <section id="page-marketplace" class="page-section">
+      <div class="section-header">
+        <div>
+          <h2>🛍️ Junubin Marketplace</h2>
+          <p class="section-sub">Buy and sell electronics, solar gear, phones, farm produce, vehicles &amp; more.</p>
+        </div>
+        <button class="btn btn-primary" onclick="openModal('marketModal')">+ Sell an Item</button>
+      </div>
+
+      <div class="filter-bar">
+        <input type="text" id="marketSearch" class="input" placeholder="Search phones, solar panels, laptops, maize..." oninput="renderMarketplace()" />
+        <select id="marketCityFilter" onchange="renderMarketplace()">
+          <option value="All">All Cities</option>
+          <option value="Juba">Juba</option>
+          <option value="Wau">Wau</option>
+          <option value="Malakal">Malakal</option>
+          <option value="Bor">Bor</option>
+          <option value="Yei">Yei</option>
+          <option value="Torit">Torit</option>
+          <option value="Rumbek">Rumbek</option>
+        </select>
+        <select id="marketCategoryFilter" onchange="renderMarketplace()">
+          <option value="All">All Categories</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Solar & Power">Solar &amp; Power</option>
+          <option value="Agriculture">Agriculture</option>
+          <option value="Vehicles & Boda">Vehicles &amp; Boda</option>
+          <option value="Fashion & Home">Fashion &amp; Home</option>
+        </select>
+      </div>
+
+      <div class="cards-grid" id="marketList"></div>
+    </section>
+
+    <!-- ==================== 4. NEWS SECTION ==================== -->
+    <section id="page-news" class="page-section">
+      <div class="section-header">
+        <div>
+          <h2>📰 South Sudan News &amp; Updates</h2>
+          <p class="section-sub">Stay informed on business, technology, youth innovation, and community stories.</p>
+        </div>
+        <button class="btn btn-outline" onclick="openModal('newsSubmitModal')">+ Share Local News</button>
+      </div>
+
+      <div class="filter-bar">
+        <input type="text" id="newsSearch" class="input" placeholder="Search headlines..." oninput="renderNews()" />
+        <select id="newsCategoryFilter" onchange="renderNews()">
+          <option value="All">All Topics</option>
+          <option value="National">National</option>
+          <option value="Business & Economy">Business &amp; Economy</option>
+          <option value="Tech & Youth">Tech &amp; Youth</option>
+          <option value="Sports">Sports</option>
+        </select>
+        <div style="display:flex;align-items:center;color:var(--text-muted);font-size:0.85rem;padding-left:6px;">
+          Updated locally • Works offline
+        </div>
+      </div>
+
+      <div class="cards-grid" id="newsList"></div>
+    </section>
+
+    <!-- ==================== 5. BUSINESS DIRECTORY ==================== -->
+    <section id="page-directory" class="page-section">
+      <div class="section-header">
+        <div>
+          <h2>🏢 Local Business Directory</h2>
+          <p class="section-sub">Discover trusted shops, clinics, restaurants, solar technicians, and services near you.</p>
+        </div>
+        <button class="btn btn-green" onclick="openModal('bizModal')">+ Add Your Business</button>
+      </div>
+
+      <div class="filter-bar">
+        <input type="text" id="bizSearch" class="input" placeholder="Search business name or service..." oninput="renderDirectory()" />
+        <select id="bizCityFilter" onchange="renderDirectory()">
+          <option value="All">All Cities</option>
+          <option value="Juba">Juba</option>
+          <option value="Wau">Wau</option>
+          <option value="Malakal">Malakal</option>
+          <option value="Yei">Yei</option>
+          <option value="Bor">Bor</option>
+          <option value="Rumbek">Rumbek</option>
+        </select>
+        <select id="bizCategoryFilter" onchange="renderDirectory()">
+          <option value="All">All Services</option>
+          <option value="Food & Restaurants">Food &amp; Restaurants</option>
+          <option value="Health & Pharmacy">Health &amp; Pharmacy</option>
+          <option value="Solar & Hardware">Solar &amp; Hardware</option>
+          <option value="Tech & Cyber">Tech &amp; Cyber</option>
+          <option value="Transport & Delivery">Transport &amp; Delivery</option>
+        </select>
+      </div>
+
+      <div class="cards-grid" id="bizList"></div>
+    </section>
+
+    <!-- ==================== 6. COMMUNITY SECTION ==================== -->
+    <section id="page-community" class="page-section">
+      <div class="section-header">
+        <div>
+          <h2>💬 Junubin Community Square</h2>
+          <p class="section-sub">Ask questions, share advice, announce local events, and help fellow citizens.</p>
+        </div>
+      </div>
+
+      <div class="community-layout">
+        <!-- Create Post Box -->
+        <div class="post-box">
+          <h3 style="margin-bottom:10px;">Start a Conversation</h3>
+          <form onsubmit="createCommunityPost(event)">
+            <div class="two-col" style="margin-bottom:10px;">
+              <input type="text" id="postAuthor" class="input" placeholder="Your Name (e.g., Deng Kuol)" required />
+              <select id="postCity">
+                <option value="Juba">Juba</option>
+                <option value="Wau">Wau</option>
+                <option value="Malakal">Malakal</option>
+                <option value="Bor">Bor</option>
+                <option value="Yei">Yei</option>
+                <option value="Torit">Torit</option>
+                <option value="Rumbek">Rumbek</option>
+                <option value="Diaspora">Diaspora</option>
+              </select>
+            </div>
+            <textarea id="postContent" rows="3" placeholder="Ask a question, share an opportunity, or greet the community..." required></textarea>
+            <div style="margin-top:10px;display:flex;justify-content:flex-end;">
+              <button type="submit" class="btn btn-primary">Post to Community</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Posts Feed -->
+        <div id="communityFeed" style="display:flex;flex-direction:column;gap:14px;"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. ABOUT US PAGE ==================== -->
+    <section id="page-about" class="page-section">
+      <div class="section-header">
+        <h2>ℹ️ About JUNUBIN CONNECT</h2>
+      </div>
+
+      <div class="info-panel">
+        <span class="badge badge-blue" style="margin-bottom:10px;">Our Mission</span>
+        <h3 style="margin-bottom:8px;">Empowering South Sudanese Citizens Digitally</h3>
+        <p style="color:var(--text-muted);margin-bottom:14px;">
+          <strong>JUNUBIN CONNECT</strong> was created to give people across all 10 states and administrative areas of South Sudan a single, fast, and accessible platform to find jobs, support local businesses, trade goods safely, read news, and build community together.
+        </p>
+        <div class="two-col">
+          <div style="background:#F9FAFB;padding:14px;border-radius:12px;">
+            <strong>📱 Built for Mobile First</strong>
+            <p style="font-size:0.9rem;color:var(--text-muted);margin-top:4px;">
+              Designed to run smoothly on Android smartphones and low-bandwidth connections without heavy downloads.
+            </p>
+          </div>
+          <div style="background:#F9FAFB;padding:14px;border-radius:12px;">
+            <strong>🤝 100% Free &amp; Open</strong>
+            <p style="font-size:0.9rem;color:var(--text-muted);margin-top:4px;">
+              Posting jobs, listing products, and adding local businesses has zero subscription fees.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-panel">
+        <h3 style="margin-bottom:8px;">⚙️ App Data Controls (Prototype Mode)</h3>
+        <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:12px;">
+          All jobs, items, businesses, and comments you add are saved automatically on your device using browser storage (localStorage).
+        </p>
+        <button class="btn btn-outline btn-sm" onclick="resetDemoData()">🔄 Reset Sample Data to Default</button>
+      </div>
+    </section>
+
+    <!-- ==================== 8. CONTACT PAGE ==================== -->
+    <section id="page-contact" class="page-section">
+      <div class="section-header">
+        <h2>📞 Contact Us</h2>
+      </div>
+
+      <div class="two-col">
+        <div class="info-panel">
+          <h3 style="margin-bottom:10px;">Send Us a Message</h3>
+          <form onsubmit="submitContactForm(event)">
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" id="contactName" class="input" placeholder="e.g., Mary Nyibol" required />
+            </div>
+            <div class="form-group">
+              <label>Phone / WhatsApp or Email</label>
+              <input type="text" id="contactPhone" class="input" placeholder="e.g., +211 9XX XXX XXX" required />
+            </div>
+            <div class="form-group">
+              <label>Message</label>
+              <textarea id="contactMsg" rows="4" placeholder="How can we help you?" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-green" style="width:100%;">Send Message</button>
+          </form>
+        </div>
+
+        <div class="info-panel">
+          <h3 style="margin-bottom:12px;">South Sudan Reach &amp; Info</h3>
+          <p style="margin-bottom:10px;"><strong>📍 Main Hub:</strong> Hai Cinema / Ministries Road Area, Juba, South Sudan</p>
+          <p style="margin-bottom:10px;"><strong>📱 Support Line:</strong> +211 912 000 000 (Sample)</p>
+          <p style="margin-bottom:10px;"><strong>✉️ Email:</strong> hello@junubinconnect.ss</p>
+          <p style="margin-bottom:14px;"><strong>🕒 Hours:</strong> Mon – Sat, 8:00 AM – 6:00 PM CAT</p>
+          <div style="background:#EFF6FF;padding:14px;border-radius:12px;font-size:0.9rem;color:#1E3A8A;">
+            <strong>Safety Tip:</strong> When buying items from the Marketplace, always inspect the product in a safe public place in your city before paying via cash or mobile money.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-inner">
+        <div>
+          <strong style="color:#fff;font-size:1.05rem;">JUNUBIN CONNECT 🇸🇸</strong>
+          <p style="font-size:0.85rem;margin-top:4px;">Connecting Juba, Wau, Malakal, Bor, Yei, Torit, Rumbek, Aweil &amp; beyond.</p>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:0.85rem;">
+          <a href="#home" onclick="navigateTo('home');return false;" style="color:#F5B800;text-decoration:none;">Home</a>
+          <a href="#jobs" onclick="navigateTo('jobs');return false;" style="color:#F5B800;text-decoration:none;">Jobs</a>
+          <a href="#marketplace" onclick="navigateTo('marketplace');return false;" style="color:#F5B800;text-decoration:none;">Market</a>
+          <a href="#about" onclick="navigateTo('about');return false;" style="color:#F5B800;text-decoration:none;">About</a>
+          <a href="#contact" onclick="navigateTo('contact');return false;" style="color:#F5B800;text-decoration:none;">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Mobile Bottom App Navigation -->
+  <nav class="bottom-nav" aria-label="Mobile bottom navigation">
+    <button class="bottom-nav-btn active" data-page="home" onclick="navigateTo('home')">
+      <span class="icon">🏠</span>
+      <span>Home</span>
+    </button>
+    <button class="bottom-nav-btn" data-page="jobs" onclick="navigateTo('jobs')">
+      <span class="icon">💼</span>
+      <span>Jobs</span>
+    </button>
+    <button class="bottom-nav-btn" data-page="marketplace" onclick="navigateTo('marketplace')">
+      <span class="icon">🛍️</span>
+      <span>Market</span>
+    </button>
+    <button class="bottom-nav-btn" data-page="community" onclick="navigateTo('community')">
+      <span class="icon">💬</span>
+      <span>Community</span>
+    </button>
+    <button class="bottom-nav-btn" data-page="directory" onclick="navigateTo('directory')">
+      <span class="icon">🏢</span>
+      <span>Business</span>
+    </button>
+  </nav>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Post a Job Modal -->
+  <div class="modal-backdrop" id="jobModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Post a New Job</h3>
+        <button class="close-btn" onclick="closeModal('jobModal')">&times;</button>
+      </div>
+      <form onsubmit="addJob(event)">
+        <div class="form-group">
+          <label>Job Title</label>
+          <input type="text" id="newJobTitle" class="input" placeholder="e.g., Solar Technician / Finance Officer" required />
+        </div>
+        <div class="form-group">
+          <label>Organization / Employer</label>
+          <input type="text" id="newJobOrg" class="input" placeholder="e.g., Nile Solar Ltd" required />
+        </div>
+        <div class="two-col">
+          <div class="form-group">
+            <label>City</label>
+            <select id="newJobCity">
+              <option>Juba</option><option>Wau</option><option>Malakal</option>
+              <option>Bor</option><option>Yei</option><option>Torit</option>
+              <option>Rumbek</option><option>Aweil</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <select id="newJobCategory">
+              <option>NGO &amp; Relief</option><option>Tech &amp; IT</option>
+              <option>Health</option><option>Trade &amp; Logistics</option>
+              <option>Education</option><option>Hospitality</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Salary / Type (Optional)</label>
+          <input type="text" id="newJobSalary" class="input" placeholder="e.g., Full-time • Competitive / $500/mo" />
+        </div>
+        <div class="form-group">
+          <label>Contact Phone or Email to Apply</label>
+          <input type="text" id="newJobContact" class="input" placeholder="e.g., +211 920 111 222 or jobs@company.ss" required />
+        </div>
+        <div class="form-group">
+          <label>Short Description</label>
+          <textarea id="newJobDesc" rows="3" placeholder="Requirements and duties..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-green" style="width:100%;">Publish Job Listing</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Sell Item Modal -->
+  <div class="modal-backdrop" id="marketModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Sell a Product</h3>
+        <button class="close-btn" onclick="closeModal('marketModal')">&times;</button>
+      </div>
+      <form onsubmit="addMarketItem(event)">
+        <div class="form-group">
+          <label>Product Name</label>
+          <input type="text" id="newItemTitle" class="input" placeholder="e.g., 200W Solar Panel + Battery" required />
+        </div>
+        <div class="two-col">
+          <div class="form-group">
+            <label>Price (SSP or USD)</label>
+            <input type="text" id="newItemPrice" class="input" placeholder="e.g., 350,000 SSP" required />
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <select id="newItemCategory">
+              <option>Electronics</option><option>Solar &amp; Power</option>
+              <option>Agriculture</option><option>Vehicles &amp; Boda</option>
+              <option>Fashion &amp; Home</option>
+            </select>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="form-group">
+            <label>City</label>
+            <select id="newItemCity">
+              <option>Juba</option><option>Wau</option><option>Malakal</option>
+              <option>Bor</option><option>Yei</option><option>Torit</option><option>Rumbek</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Seller Phone / WhatsApp</label>
+            <input type="text" id="newItemPhone" class="input" placeholder="+211 9XX XXX XXX" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Upload Photo (Optional)</label>
+          <input type="file" id="newItemImage" accept="image/*" class="input" />
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="newItemDesc" rows="3" placeholder="Condition, pickup area (e.g., Custom Market)..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Post Item for Sale</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Business Modal -->
+  <div class="modal-backdrop" id="bizModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Register Local Business</h3>
+        <button class="close-btn" onclick="closeModal('bizModal')">&times;</button>
+      </div>
+      <form onsubmit="addBusiness(event)">
+        <div class="form-group">
+          <label>Business Name</label>
+          <input type="text" id="newBizName" class="input" placeholder="e.g., Juba Fresh Bakery" required />
+        </div>
+        <div class="two-col">
+          <div class="form-group">
+            <label>Category</label>
+            <select id="newBizCategory">
+              <option>Food &amp; Restaurants</option><option>Health &amp; Pharmacy</option>
+              <option>Solar &amp; Hardware</option><option>Tech &amp; Cyber</option>
+              <option>Transport &amp; Delivery</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>City</label>
+            <select id="newBizCity">
+              <option>Juba</option><option>Wau</option><option>Malakal</option>
+              <option>Yei</option><option>Bor</option><option>Rumbek</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Street / Area &amp; Phone</label>
+          <input type="text" id="newBizAddress" class="input" placeholder="e.g., Konyo-Konyo Road • +211 912 345 678" required />
+        </div>
+        <div class="form-group">
+          <label>What do you offer?</label>
+          <textarea id="newBizDesc" rows="3" placeholder="Services, opening hours..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-green" style="width:100%;">Add to Directory</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Share News Modal -->
+  <div class="modal-backdrop" id="newsSubmitModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Share South Sudan News</h3>
+        <button class="close-btn" onclick="closeModal('newsSubmitModal')">&times;</button>
+      </div>
+      <form onsubmit="addNewsItem(event)">
+        <div class="form-group">
+          <label>Headline</label>
+          <input type="text" id="newNewsTitle" class="input" required />
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select id="newNewsCat">
+            <option>National</option><option>Business &amp; Economy</option>
+            <option>Tech &amp; Youth</option><option>Sports</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Story Summary</label>
+          <textarea id="newNewsBody" rows="4" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Publish Update</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Generic Details Modal (Read News / View Job / Contact Seller) -->
+  <div class="modal-backdrop" id="detailsModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="detailsTitle">Details</h3>
+        <button class="close-btn" onclick="closeModal('detailsModal')">&times;</button>
+      </div>
+      <div id="detailsBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Message -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    const STORAGE_KEY = "junubin_connect_data_v1";
+
+    // Default starter data tailored for South Sudan
+    const DEFAULT_DATA = {
+      jobs: [
+        {
+          id: 1,
+          title: "Community Health Mobilizer",
+          org: "Upper Nile Health Initiative",
+          city: "Malakal",
+          category: "Health",
+          salary: "Full-time • Competitive",
+          contact: "+211 912 440 110",
+          desc: "Work with local clinics to organize vaccination awareness and maternal health outreach across Malakal neighborhoods."
+        },
+        {
+          id: 2,
+          title: "Solar Systems Installer & Technician",
+          org: "Equatoria Clean Energy",
+          city: "Juba",
+          category: "Tech & IT",
+          salary: "Full-time • 450,000 SSP/mo",
+          contact: "careers@equatoriasolar.ss",
+          desc: "Install and maintain rooftop solar panels, inverters, and lithium batteries for homes and small businesses in Juba."
+        },
+        {
+          id: 3,
+          title: "Logistics & Supply Driver (Class B/C)",
+          org: "Bahr el Ghazal Relief Partners",
+          city: "Wau",
+          category: "Trade & Logistics",
+          salary: "Contract • $550/mo",
+          contact: "+211 924 778 900",
+          desc: "Transport essential food and medical supplies safely between Wau and surrounding payams. Clean driving license required."
+        },
+        {
+          id: 4,
+          title: "Primary School English & Math Teacher",
+          org: "Yei Hope Academy",
+          city: "Yei",
+          category: "Education",
+          salary: "Full-time",
+          contact: "+211 915 332 819",
+          desc: "Passionate educator needed for P5–P7 classes. Experience in CBC curriculum is an advantage."
+        }
+      ],
+      marketplace: [
+        {
+          id: 1,
+          title: "150W Monocrystalline Solar Panel + Controller",
+          price: "240,000 SSP",
+          category: "Solar & Power",
+          city: "Juba",
+          phone: "+211 921 550 301",
+          desc: "Brand new high-efficiency solar panel great for charging phones, lights, and small TVs. Pickup near Custom Market.",
+          image: ""
+        },
+        {
+          id: 2,
+          title: "Samsung Galaxy A15 (128GB, Clean Condition)",
+          price: "$145 USD",
+          category: "Electronics",
+          city: "Wau",
+          phone: "+211 917 880 421",
+          desc: "Dual SIM, strong 5000mAh battery, comes with original fast charger and screen protector.",
+          image: ""
+        },
+        {
+          id: 3,
+          title: "Fresh White Maize Flour (50kg Sack)",
+          price: "85,000 SSP",
+          category: "Agriculture",
+          city: "Yei",
+          phone: "+211 926 119 450",
+          desc: "Locally harvested and milled in Yei. Wholesale and retail orders available for Juba delivery.",
+          image: ""
+        },
+        {
+          id: 4,
+          title: "Bajaj Boxer 150cc Motorcycle (2024)",
+          price: "$1,150 USD",
+          category: "Vehicles & Boda",
+          city: "Bor",
+          phone: "+211 911 604 220",
+          desc: "Well-maintained boda-boda, low mileage, all papers clear and ready for inspection in Bor town.",
+          image: ""
+        }
+      ],
+      news: [
+        {
+          id: 1,
+          title: "Juba Tech Youth Showcase Mobile & Solar Innovations",
+          category: "Tech & Youth",
+          date: "Today",
+          body: "Young developers and engineers gathered in Juba this week to present low-cost solar micro-grids and mobile agricultural tracking tools designed specifically for South Sudanese farmers and shopkeepers."
+        },
+        {
+          id: 2,
+          title: "Cross-State Agribusiness Trade Picks Up Ahead of Harvest",
+          category: "Business & Economy",
+          date: "Yesterday",
+          body: "Traders operating between Yei, Torit, and Juba report increased transport of fresh sorghum, groundnuts, and sesame, strengthening local market supply and supporting rural farming cooperatives."
+        },
+        {
+          id: 3,
+          title: "Bright Stars Youth Football Camp Launches in Wau & Rumbek",
+          category: "Sports",
+          date: "2 days ago",
+          body: "Regional coaches have kicked off a two-week youth football scouting and training camp aimed at nurturing U-17 talent across Bahr el Ghazal and Lakes states."
+        }
+      ],
+      directory: [
+        {
+          id: 1,
+          name: "Nile Breeze Restaurant",
+          category: "Food & Restaurants",
+          city: "Juba",
+          address: "Juba Na Bari • +211 912 800 321",
+          desc: "Fresh grilled Nile tilapia, kisra, ful, and cold juices served daily from 7 AM to 10 PM."
+        },
+        {
+          id: 2,
+          name: "Unity Care Pharmacy & Clinic",
+          category: "Health & Pharmacy",
+          city: "Wau",
+          address: "Wau Main Market Rd • +211 922 410 555",
+          desc: "Licensed pharmacy, malaria testing, blood pressure checks, and friendly medical consultation."
+        },
+        {
+          id: 3,
+          name: "East Bank Tech & Printing Hub",
+          category: "Tech & Cyber",
+          city: "Bor",
+          address: "Bor Town Center • +211 914 205 908",
+          desc: "CV typing, fast internet access, phone repairs, and solar laptop charging station."
+        },
+        {
+          id: 4,
+          name: "Green Valley Agro & Hardware",
+          category: "Solar & Hardware",
+          city: "Yei",
+          address: "Yei Freedom Square • +211 925 330 712",
+          desc: "Quality seeds, farm tools, water pumps, and solar home lighting kits."
+        }
+      ],
+      community: [
+        {
+          id: 1,
+          author: "Garang Mabior",
+          city: "Juba",
+          time: "2 hours ago",
+          content: "Hello brothers and sisters! Does anyone know a reliable laptop repair technician near Munuki or Custom Market?",
+          likes: 5,
+          comments: [
+            { author: "Achol Deng", text: "Check near Juba Teaching Hospital road — ask for the Solar IT shop, they fix screens quickly." }
+          ]
+        },
+        {
+          id: 2,
+          author: "Grace Poni",
+          city: "Yei",
+          time: "5 hours ago",
+          content: "We are organizing a small women's tailoring & business skills meetup this Saturday at 10 AM. Everyone is welcome!",
+          likes: 11,
+          comments: []
+        }
+      ]
+    };
+
+    let appData = loadData();
+
+    function loadData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (e) {
+        showToast("Storage full! Try posting without a large image.");
+      }
+      updateStats();
+    }
+
+    function resetDemoData() {
+      if (confirm("Reset all listings and posts back to the original sample data?")) {
+        appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+        saveData();
+        renderAll();
+        showToast("Sample data restored!");
+      }
+    }
+
+    // ==================== NAVIGATION ====================
+    function navigateTo(pageId) {
+      document.querySelectorAll(".page-section").forEach(sec => sec.classList.remove("active"));
+      const target = document.getElementById("page-" + pageId);
+      if (target) target.classList.add("active");
+
+      // Sync active states across desktop & mobile buttons
+      document.querySelectorAll("[data-page]").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-page") === pageId);
+      });
+
+      // Close mobile drawer if open
+      document.getElementById("mobileDrawer").classList.remove("open");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      if (history.replaceState) {
+        history.replaceState(null, null, "#" + pageId);
+      }
+    }
+
+    function toggleMobileDrawer() {
+      document.getElementById("mobileDrawer").classList.toggle("open");
+    }
+
+    window.addEventListener("hashchange", () => {
+      const hash = window.location.hash.replace("#", "");
+      if (hash && document.getElementById("page-" + hash)) {
+        navigateTo(hash);
+      }
+    });
+
+    // ==================== MODALS & TOAST ====================
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    // Close modal when clicking dark backdrop
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) backdrop.classList.remove("open");
+      });
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 3000);
+    }
+
+    function escapeHTML(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // ==================== RENDER FUNCTIONS ====================
+    function updateStats() {
+      document.getElementById("stat-jobs").textContent = `${appData.jobs.length} active listings`;
+      document.getElementById("stat-market").textContent = `${appData.marketplace.length} items for sale`;
+      document.getElementById("stat-biz").textContent = `${appData.directory.length} local shops`;
+      document.getElementById("stat-posts").textContent = `${appData.community.length} discussions`;
+    }
+
+    function renderHomeHighlights() {
+      const jobsBox = document.getElementById("homeFeaturedJobs");
+      jobsBox.innerHTML = appData.jobs.slice(0, 3).map(job => `
+        <div class="card">
+          <div>
+            <span class="badge badge-blue">${escapeHTML(job.category)}</span>
+            <h3 class="card-title">${escapeHTML(job.title)}</h3>
+            <div class="card-meta" style="margin-top:6px;">
+              <span>🏢 ${escapeHTML(job.org)}</span>
+              <span>📍 ${escapeHTML(job.city)}</span>
+            </div>
+            <p class="card-desc" style="margin-top:8px;">${escapeHTML(job.desc).slice(0, 100)}...</p>
+          </div>
+          <div class="card-footer">
+            <span style="font-size:0.82rem;font-weight:700;color:var(--ss-green);">${escapeHTML(job.salary || "Open")}</span>
+            <button class="btn btn-primary btn-sm" onclick="viewJobDetails(${job.id})">View &amp; Apply</button>
+          </div>
+        </div>
+      `).join("");
+
+      const marketBox = document.getElementById("homeFeaturedMarket");
+      marketBox.innerHTML = appData.marketplace.slice(0, 3).map(item => `
+        <div class="card">
+          <div>
+            ${item.image
+              ? `<img src="${item.image}" alt="${escapeHTML(item.title)}" class="product-img" />`
+              : `<div class="product-placeholder">🛍️</div>`
+            }
+            <h3 class="card-title" style="margin-top:10px;">${escapeHTML(item.title)}</h3>
+            <div class="card-meta" style="margin-top:4px;">
+              <span>📍 ${escapeHTML(item.city)}</span>
+              <span>🏷️ ${escapeHTML(item.category)}</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span class="price-tag">${escapeHTML(item.price)}</span>
+            <button class="btn btn-green btn-sm" onclick="viewMarketDetails(${item.id})">Contact Seller</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderJobs() {
+      const q = document.getElementById("jobSearch").value.toLowerCase();
+      const city = document.getElementById("jobCityFilter").value;
+      const cat = document.getElementById("jobCategoryFilter").value;
+
+      const filtered = appData.jobs.filter(j => {
+        const matchQ = !q || j.title.toLowerCase().includes(q) || j.org.toLowerCase().includes(q) || j.desc.toLowerCase().includes(q);
+        const matchCity = city === "All" || j.city === city;
+        const matchCat = cat === "All" || j.category === cat;
+        return matchQ && matchCity && matchCat;
+      });
+
+      const list = document.getElementById("jobsList");
+      if (!filtered.length) {
+        list.innerHTML = `<div class="info-panel">No jobs matched your search. Try clearing filters or post a new job!</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(job => `
+        <div class="card">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="badge badge-blue">${escapeHTML(job.category)}</span>
+              <span style="font-size:0.82rem;color:var(--text-muted);">📍 ${escapeHTML(job.city)}</span>
+            </div>
+            <h3 class="card-title">${escapeHTML(job.title)}</h3>
+            <p style="font-size:0.88rem;font-weight:600;color:var(--ss-blue);margin-top:3px;">${escapeHTML(job.org)}</p>
+            <p class="card-desc" style="margin-top:8px;">${escapeHTML(job.desc)}</p>
+          </div>
+          <div class="card-footer">
+            <span style="font-size:0.84rem;font-weight:700;color:var(--ss-green);">${escapeHTML(job.salary || "Negotiable")}</span>
+            <button class="btn btn-primary btn-sm" onclick="viewJobDetails(${job.id})">Apply Now</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function viewJobDetails(id) {
+      const job = appData.jobs.find(j => j.id === id);
+      if (!job) return;
+      document.getElementById("detailsTitle").textContent = job.title;
+      document.getElementById("detailsBody").innerHTML = `
+        <p><strong>Organization:</strong> ${escapeHTML(job.org)}</p>
+        <p><strong>Location:</strong> ${escapeHTML(job.city)}, South Sudan</p>
+        <p><strong>Category:</strong> ${escapeHTML(job.category)}</p>
+        <p><strong>Compensation:</strong> ${escapeHTML(job.salary || "Not specified")}</p>
+        <hr style="margin:12px 0;border:none;border-top:1px solid #eee;">
+        <p style="margin-bottom:14px;">${escapeHTML(job.desc)}</p>
+        <div style="background:#ECFDF5;padding:14px;border-radius:10px;">
+          <strong>How to Apply:</strong><br/>
+          Contact Employer: <strong style="color:var(--ss-green);">${escapeHTML(job.contact)}</strong>
+        </div>
+      `;
+      openModal("detailsModal");
+    }
+
+    function addJob(e) {
+      e.preventDefault();
+      const newJob = {
+        id: Date.now(),
+        title: document.getElementById("newJobTitle").value.trim(),
+        org: document.getElementById("newJobOrg").value.trim(),
+        city: document.getElementById("newJobCity").value,
+        category: document.getElementById("newJobCategory").value,
+        salary: document.getElementById("newJobSalary").value.trim() || "Open",
+        contact: document.getElementById("newJobContact").value.trim(),
+        desc: document.getElementById("newJobDesc").value.trim()
+      };
+      appData.jobs.unshift(newJob);
+      saveData();
+      renderAll();
+      e.target.reset();
+      closeModal("jobModal");
+      showToast("Job posted successfully!");
+    }
+
+    // ==================== MARKETPLACE ====================
+    function renderMarketplace() {
+      const q = document.getElementById("marketSearch").value.toLowerCase();
+      const city = document.getElementById("marketCityFilter").value;
+      const cat = document.getElementById("marketCategoryFilter").value;
+
+      const filtered = appData.marketplace.filter(item => {
+        const matchQ = !q || item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q);
+        const matchCity = city === "All" || item.city === city;
+        const matchCat = cat === "All" || item.category === cat;
+        return matchQ && matchCity && matchCat;
+      });
+
+      const list = document.getElementById("marketList");
+      if (!filtered.length) {
+        list.innerHTML = `<div class="info-panel">No items found. Try another search or post your item!</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(item => `
+        <div class="card">
+          <div>
+            ${item.image
+              ? `<img src="${item.image}" alt="${escapeHTML(item.title)}" class="product-img" />`
+              : `<div class="product-placeholder">📦</div>`
+            }
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">
+              <span class="badge badge-gold">${escapeHTML(item.category)}</span>
+              <span style="font-size:0.82rem;color:var(--text-muted);">📍 ${escapeHTML(item.city)}</span>
+            </div>
+            <h3 class="card-title">${escapeHTML(item.title)}</h3>
+            <p class="card-desc" style="margin-top:6px;">${escapeHTML(item.desc)}</p>
+          </div>
+          <div class="card-footer">
+            <span class="price-tag">${escapeHTML(item.price)}</span>
+            <button class="btn btn-green btn-sm" onclick="viewMarketDetails(${item.id})">Buy / Call</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function viewMarketDetails(id) {
+      const item = appData.marketplace.find(m => m.id === id);
+      if (!item) return;
+      document.getElementById("detailsTitle").textContent = item.title;
+      document.getElementById("detailsBody").innerHTML = `
+        ${item.image ? `<img src="${item.image}" style="width:100%;max-height:220px;object-fit:cover;border-radius:10px;margin-bottom:12px;">` : ""}
+        <p class="price-tag" style="margin-bottom:8px;">${escapeHTML(item.price)}</p>
+        <p><strong>City:</strong> ${escapeHTML(item.city)}</p>
+        <p><strong>Category:</strong> ${escapeHTML(item.category)}</p>
+        <p style="margin:12px 0;">${escapeHTML(item.desc)}</p>
+        <div style="background:#EFF6FF;padding:14px;border-radius:10px;">
+          <strong>Seller Contact:</strong> <span style="font-weight:800;">${escapeHTML(item.phone)}</span><br/>
+          <a href="tel:${escapeHTML(item.phone)}" class="btn btn-green btn-sm" style="margin-top:10px;">📞 Call Seller</a>
+        </div>
+      `;
+      openModal("detailsModal");
+    }
+
+    function addMarketItem(e) {
+      e.preventDefault();
+      const fileInput = document.getElementById("newItemImage");
+      const file = fileInput.files[0];
+
+      const saveItem = (imageData) => {
+        appData.marketplace.unshift({
+          id: Date.now(),
+          title: document.getElementById("newItemTitle").value.trim(),
+          price: document.getElementById("newItemPrice").value.trim(),
+          category: document.getElementById("newItemCategory").value,
+          city: document.getElementById("newItemCity").value,
+          phone: document.getElementById("newItemPhone").value.trim(),
+          desc: document.getElementById("newItemDesc").value.trim(),
+          image: imageData || ""
+        });
+        saveData();
+        renderAll();
+        e.target.reset();
+        closeModal("marketModal");
+        showToast("Product listed in Marketplace!");
+      };
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = () => saveItem(reader.result);
+        reader.readAsDataURL(file);
+      } else {
+        saveItem("");
+      }
+    }
+
+    // ==================== NEWS ====================
+    function renderNews() {
+      const q = document.getElementById("newsSearch").value.toLowerCase();
+      const cat = document.getElementById("newsCategoryFilter").value;
+
+      const filtered = appData.news.filter(n => {
+        const matchQ = !q || n.title.toLowerCase().includes(q) || n.body.toLowerCase().includes(q);
+        const matchCat = cat === "All" || n.category === cat;
+        return matchQ && matchCat;
+      });
+
+      document.getElementById("newsList").innerHTML = filtered.map(n => `
+        <div class="card">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="badge badge-red">${escapeHTML(n.category)}</span>
+              <span style="font-size:0.8rem;color:var(--text-muted);">${escapeHTML(n.date)}</span>
+            </div>
+            <h3 class="card-title">${escapeHTML(n.title)}</h3>
+            <p class="card-desc" style="margin-top:8px;">${escapeHTML(n.body).slice(0, 130)}...</p>
+          </div>
+          <div class="card-footer">
+            <span style="font-size:0.8rem;color:var(--text-muted);">South Sudan Desk</span>
+            <button class="btn btn-outline btn-sm" onclick="readNews(${n.id})">Read Story</button>
+          </div>
+        </div>
+      `).join("") || `<div class="info-panel">No news stories match your filter.</div>`;
+    }
+
+    function readNews(id) {
+      const n = appData.news.find(item => item.id === id);
+      if (!n) return;
+      document.getElementById("detailsTitle").textContent = n.title;
+      document.getElementById("detailsBody").innerHTML = `
+        <span class="badge badge-red">${escapeHTML(n.category)}</span>
+        <span style="font-size:0.85rem;color:var(--text-muted);margin-left:8px;">${escapeHTML(n.date)}</span>
+        <p style="margin-top:14px;line-height:1.7;">${escapeHTML(n.body)}</p>
+      `;
+      openModal("detailsModal");
+    }
+
+    function addNewsItem(e) {
+      e.preventDefault();
+      appData.news.unshift({
+        id: Date.now(),
+        title: document.getElementById("newNewsTitle").value.trim(),
+        category: document.getElementById("newNewsCat").value,
+        date: "Just now",
+        body: document.getElementById("newNewsBody").value.trim()
+      });
+      saveData();
+      renderNews();
+      e.target.reset();
+      closeModal("newsSubmitModal");
+      showToast("News update published!");
+    }
+
+    // ==================== BUSINESS DIRECTORY ====================
+    function renderDirectory() {
+      const q = document.getElementById("bizSearch").value.toLowerCase();
+      const city = document.getElementById("bizCityFilter").value;
+      const cat = document.getElementById("bizCategoryFilter").value;
+
+      const filtered = appData.directory.filter(b => {
+        const matchQ = !q || b.name.toLowerCase().includes(q) || b.desc.toLowerCase().includes(q);
+        const matchCity = city === "All" || b.city === city;
+        const matchCat = cat === "All" || b.category === cat;
+        return matchQ && matchCity && matchCat;
+      });
+
+      document.getElementById("bizList").innerHTML = filtered.map(b => `
+        <div class="card">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="badge badge-green">${escapeHTML(b.category)}</span>
+              <span style="font-size:0.82rem;color:var(--text-muted);">📍 ${escapeHTML(b.city)}</span>
+            </div>
+            <h3 class="card-title">${escapeHTML(b.name)}</h3>
+            <p class="card-desc" style="margin-top:6px;">${escapeHTML(b.desc)}</p>
+          </div>
+          <div class="card-footer">
+            <span style="font-size:0.82rem;font-weight:600;color:var(--ss-blue);">📌 ${escapeHTML(b.address)}</span>
+          </div>
+        </div>
+      `).join("") || `<div class="info-panel">No businesses found. Add yours using "+ Add Your Business"!</div>`;
+    }
+
+    function addBusiness(e) {
+      e.preventDefault();
+      appData.directory.unshift({
+        id: Date.now(),
+        name: document.getElementById("newBizName").value.trim(),
+        category: document.getElementById("newBizCategory").value,
+        city: document.getElementById("newBizCity").value,
+        address: document.getElementById("newBizAddress").value.trim(),
+        desc: document.getElementById("newBizDesc").value.trim()
+      });
+      saveData();
+      renderDirectory();
+      e.target.reset();
+      closeModal("bizModal");
+      showToast("Business added to directory!");
+    }
+
+    // ==================== COMMUNITY ====================
+    function renderCommunity() {
+      const feed = document.getElementById("communityFeed");
+      feed.innerHTML = appData.community.map(post => {
+        const initials = post.author.trim().slice(0, 2).toUpperCase();
+        return `
+          <div class="post-box">
+            <div class="post-header">
+              <div class="avatar">${escapeHTML(initials)}</div>
+              <div>
+                <strong>${escapeHTML(post.author)}</strong>
+                <div style="font-size:0.8rem;color:var(--text-muted);">📍 ${escapeHTML(post.city)} • ${escapeHTML(post.time)}</div>
+              </div>
+            </div>
+            <p style="font-size:0.96rem;margin-bottom:12px;">${escapeHTML(post.content)}</p>
+            <div style="display:flex;gap:10px;">
+              <button class="btn btn-outline btn-sm" onclick="likePost(${post.id})">👍 Helpful (${post.likes})</button>
+              <span style="font-size:0.85rem;color:var(--text-muted);align-self:center;">💬 ${post.comments.length} Replies</span>
+            </div>
+
+            <div class="comments-box">
+              ${post.comments.map(c => `
+                <div class="comment-item">
+                  <strong>${escapeHTML(c.author)}:</strong> ${escapeHTML(c.text)}
+                </div>
+              `).join("")}
+              <form class="comment-form" onsubmit="addComment(event, ${post.id})">
+                <input type="text" class="input" placeholder="Write a helpful reply..." required />
+                <button type="submit" class="btn btn-primary btn-sm">Reply</button>
+              </form>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function createCommunityPost(e) {
+      e.preventDefault();
+      appData.community.unshift({
+        id: Date.now(),
+        author: document.getElementById("postAuthor").value.trim(),
+        city: document.getElementById("postCity").value,
+        time: "Just now",
+        content: document.getElementById("postContent").value.trim(),
+        likes: 0,
+        comments: []
+      });
+      saveData();
+      renderCommunity();
+      document.getElementById("postContent").value = "";
+      showToast("Posted to Community!");
+    }
+
+    function likePost(id) {
+      const post = appData.community.find(p => p.id === id);
+      if (post) {
+        post.likes += 1;
+        saveData();
+        renderCommunity();
+      }
+    }
+
+    function addComment(e, postId) {
+      e.preventDefault();
+      const input = e.target.querySelector("input");
+      const text = input.value.trim();
+      if (!text) return;
+
+      const post = appData.community.find(p => p.id === postId);
+      if (post) {
+        post.comments.push({ author: "Community Member", text });
+        saveData();
+        renderCommunity();
+        showToast("Reply added!");
+      }
+    }
+
+    // ==================== CONTACT FORM ====================
+    function submitContactForm(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast("Asante! Your message has been received.");
+    }
+
+    // ==================== INITIALIZE APP ====================
+    function renderAll() {
+      updateStats();
+      renderHomeHighlights();
+      renderJobs();
+      renderMarketplace();
+      renderNews();
+      renderDirectory();
+      renderCommunity();
+    }
+
+    renderAll();
+
+    // Open page from URL hash on reload if present
+    const initialHash = window.location.hash.replace("#", "");
+    if (initialHash && document.getElementById("page-" + initialHash)) {
+      navigateTo(initialHash);
+    }
+  </script>
+</body>
+</html>
